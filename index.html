@@ -1,0 +1,27 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CONCORDIA 12 · Caso ANLA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f2;color:#123f39;font:17px/1.55 Arial}header{background:#123f39;color:white;padding:28px 6%;letter-spacing:2px}main{margin:40px auto;max-width:920px;padding:0 5%}h1,h2{font-family:Georgia;font-weight:400;line-height:1.16}h1{font-size:clamp(32px,5vw,52px)}h2{font-size:28px}section{background:white;border:1px solid #dae4d9;border-radius:18px;margin:20px 0;padding:22px}button{padding:12px 17px;border:none;margin:4px;border-radius:10px;color:inherit;background:#dfeae2;font-size:16px;cursor:pointer}button.active{background:#166256;color:white}small{color:#517069}i{height:10px;background:#177565;margin:4px 0;display:block;border-radius:6px}i.par{background:#d79243;margin-bottom:16px}a{color:#155e51}b{font-weight:600}
+</style>
+<header>CONCORDIA 12</header><main><small>DEMOSTRACIÓN PÚBLICA</small><h1>Gestión documental de la ANLA</h1>
+<p>Explora el caso académico con cifras agregadas. Este sitio no tiene acceso a la biblioteca privada ni a las conversaciones locales.</p>
+<button data-id="integral">Informe integral</button><button data-id="furag">FURAG</button><button data-id="secop">SECOP II</button>
+<div id="out" aria-live="polite"></div>
+<p><a href="https://www.datos.gov.co/Funci-n-p-blica/FURAG/daed-z4fw">Función Pública</a> · <a href="https://www.datos.gov.co/Estad-sticas-Nacionales/SECOP-II-Contratos-Electr-nicos/jbjy-vk9h">Colombia Compra Eficiente</a></p></main>
+<script>
+const out=document.querySelector('#out'),fmt=x=>(+x).toLocaleString('es-CO',{maximumFractionDigits:2})
+let token=0
+async function run(key){
+ const n=++token
+ document.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.id===key))
+ try{
+ const r=await fetch('/api/demo?tema='+key),d=await r.json()
+ if(token!==n)return
+ let html='<p><small>'+d.pasos.join(' → ')+'</small></p>'
+ if(d.archivo)html+='<section><h2>Planeación y archivo</h2>'+d.archivo+' '+d.plan+'<p><small>PINAR y PGD, portadas. PAI 2026, tabla 2, página 16.</small></p></section>'
+ if(d.secop)html+='<section><h2>Contratación de 2026</h2><b>'+d.secop.total+' registros del filtro documental</b><p>Valor contratado de $'+fmt(d.secop.valores.valor_del_contrato)+' COP. Pagos reportados por $'+fmt(d.secop.valores.valor_pagado)+' COP.</p><small>Filtro por descripción con archiv, documental o digitaliza. Cada contrato requiere revisión.</small></section>'
+ if(d.furag)html+='<section><h2>FURAG · Gestión Documental</h2>'+d.furag.map(x=>'<b>'+x.vigencia+'</b> · ANLA '+fmt(x.entidad)+' / Grupo par '+fmt(x.par)+'<i style="width:'+Number(x.entidad)+'%"></i><i class="par" style="width:'+Number(x.par)+'%"></i>').join('')+'Diferencia en 2025 de '+fmt(d.brecha)+' puntos a favor de la ANLA.</section>'
+ out.innerHTML=html+'<p>'+d.nota+'</p><small>Copia del '+d.corte+' · Resultados fijos del caso académico.</small>'
+ }catch{out.textContent='No se pudo cargar la demostración.'}
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>run(b.dataset.id));run('integral')
+</script></html>

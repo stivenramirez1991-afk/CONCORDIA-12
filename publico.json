@@ -1,0 +1,38 @@
+{
+  "corte": "2026-12-17",
+  "secop": {
+    "total": 45,
+    "valores": {
+      "valor_del_contrato": "3459340643",
+      "valor_pagado": "1753719334",
+      "valor_facturado": "1940698977"
+    },
+    "estados": {
+      "En ejecución": 41,
+      "Modificado": 2,
+      "cedido": 2
+    }
+  },
+  "furag": [
+    {
+      "vigencia": "2022",
+      "entidad": "93.63",
+      "par": "79.83967105"
+    },
+    {
+      "vigencia": "2023",
+      "entidad": "90.6",
+      "par": "71"
+    },
+    {
+      "vigencia": "2024",
+      "entidad": "82.85",
+      "par": "77.72"
+    },
+    {
+      "vigencia": "2025",
+      "entidad": "98.61",
+      "par": "81.67217391"
+    }
+  ]
+}
